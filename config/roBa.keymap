@@ -54,21 +54,18 @@
             bindings = <&kp LS(MINUS)>;
             key-positions = <24 25>;
             timeout-ms = <80>;
-            layers = <0>;
         };
 
         ime_off {
             bindings = <&kp INT_MUHENKAN>;
             key-positions = <23 24>;
             timeout-ms = <80>;
-            layers = <0>;
         };
 
         ime_on {
             bindings = <&kp INT_HENKAN>;
             key-positions = <31 32>;
             timeout-ms = <80>;
-            layers = <0>;
         };
 
         bs_word {
@@ -207,21 +204,18 @@
             bindings = <&kp LC(X)>;
             key-positions = <1 2>;
             timeout-ms = <80>;
-            layers = <0>;
         };
 
         copy {
             bindings = <&kp LC(C)>;
             key-positions = <2 3>;
             timeout-ms = <80>;
-            layers = <0>;
         };
 
         paste {
             bindings = <&kp LC(V)>;
             key-positions = <6 7>;
             timeout-ms = <80>;
-            layers = <0>;
         };
     };
 
@@ -465,7 +459,7 @@
 &kp Q                &kp X          &ht_shukuti F14 U  &comma_shift_morph &dot_shift_morph                                                        &kp F           &kp Z             &ht_shukuti F14 R   &kp Y           &kp P
 &mt RIGHT_CONTROL E  &mt LEFT_ALT I &mt LEFT_CONTROL A &mt LEFT_SHIFT O   &mt_minus_morph LEFT_WIN 0  &kp LS(PRINTSCREEN)    &none                &mt LEFT_WIN K  &mt LEFT_SHIFT T  &mt LEFT_CONTROL N  &mt LEFT_ALT S  &mt RIGHT_CONTROL H
 &kp J                &kp L          &lt 5 C            &lt 4 V            &quot_shift_morph           &kp PRINTSCREEN        &caps_word           &kp G           &lt 4 D           &lt 5 M             &kp W           &kp B
-&none          &kp ESCAPE     &lt 4 DELETE       &lt 2 BACKSPACE    &kp SPACE  &lt 5 ENTER                                   &lt_slash_morph 4 0  &lt 3 ENTER                                           &kp SLCK
+&none          &kp ESCAPE     &lt 4 DELETE       &lt 2 BACKSPACE    &kp SPACE  &kp F14                                       &lt_slash_morph 4 0  &lt 3 ENTER                                           &kp SLCK
             >;
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
         };

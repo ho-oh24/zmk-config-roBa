@@ -220,11 +220,16 @@
     };
 
     macros {
-        to_layer_0: to_layer_0 {
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "TO_LAYER_0";
+        bt_clr_macro: bt_clr_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_CLR>;
+        };
+
+        bt_clr_all_macro: bt_clr_all_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_CLR_ALL>;
         };
 
         kill_left_macro: kill_left_macro {
@@ -343,15 +348,46 @@
     };
 
     behaviors {
-        lt_to_layer_0: lt_to_layer_0 {
+        ht_shukuti: ht_shukuti {
             compatible = "zmk,behavior-hold-tap";
-            label = "LAYER_TAP_TO_0";
-            bindings = <&mo>, <&to_layer_0>;
+            label = "HT_SHUKUTI";
+            bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <150>;
             quick-tap-ms = <150>;
+            require-prior-idle-ms = <125>;
+        };
+
+        ht_bootloader: ht_bootloader {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HT_BOOTLOADER";
+            bindings = <&bootloader>, <&none>;
+
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <800>;
+        };
+
+        ht_bt_clr: ht_bt_clr {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HT_BT_CLR";
+            bindings = <&bt_clr_macro>, <&none>;
+
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <800>;
+        };
+
+        ht_bt_clr_all: ht_bt_clr_all {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HT_BT_CLR_ALL";
+            bindings = <&bt_clr_all_macro>, <&none>;
+
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <800>;
         };
 
         comma_shift_morph: comma_shift_morph {
@@ -420,10 +456,10 @@
 
         default_layer {
             bindings = <
-&kp Q                &kp X          &kp U              &comma_shift_morph &dot_shift_morph                                                        &kp F           &kp Z             &kp R               &kp Y           &kp P
-&mt RIGHT_CONTROL E  &mt LEFT_ALT I &mt LEFT_CONTROL A &mt LEFT_SHIFT O   &mt_minus_morph LEFT_WIN 0  &kp LC(C)              &kp LC(V)            &mt LEFT_WIN K  &mt LEFT_SHIFT T  &mt LEFT_CONTROL N  &mt LEFT_ALT S  &mt RIGHT_CONTROL H
+&kp Q                &kp X          &ht_shukuti F14 U  &comma_shift_morph &dot_shift_morph                                                        &kp F           &kp Z             &ht_shukuti F14 R   &kp Y           &kp P
+&mt RIGHT_CONTROL E  &mt LEFT_ALT I &mt LEFT_CONTROL A &mt LEFT_SHIFT O   &mt_minus_morph LEFT_WIN 0  &kp LS(PRINTSCREEN)    &none                &mt LEFT_WIN K  &mt LEFT_SHIFT T  &mt LEFT_CONTROL N  &mt LEFT_ALT S  &mt RIGHT_CONTROL H
 &kp J                &kp L          &lt 5 C            &lt 4 V            &quot_shift_morph           &kp PRINTSCREEN        &caps_word           &kp G           &lt 4 D           &lt 5 M             &kp W           &kp B
-&tog 4         &kp ESCAPE     &lt 4 DELETE       &lt 2 BACKSPACE    &kp SPACE  &lt 5 ENTER                                   &lt_slash_morph 4 0  &lt 3 ENTER                                           &kp SLCK
+&none          &kp ESCAPE     &lt 4 DELETE       &lt 2 BACKSPACE    &kp SPACE  &kp F14                                       &lt_slash_morph 4 0  &lt 3 ENTER                                           &kp SLCK
             >;
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
         };
@@ -443,7 +479,7 @@
 &kp ESCAPE               &kp HOME        &kp UP_ARROW    &kp END          &kp PAGE_UP                                      &trans            &kp RIGHT_BRACKET  &kp BACKSLASH         &kp AT_SIGN     &kp LS(INT3)
 &mt LEFT_SHIFT KP_MINUS  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp KP_PLUS      &kp INSERT              &trans  &kp LEFT_BRACKET  &kp ASTERISK       &kp LEFT_PARENTHESIS  &kp AMPERSAND   &kp DOLLAR
 &kp LC(Z)                &kp LC(Z)       &kp ESCAPE      &kp LS(LC(Z))    &kp PAGE_DOWN    &kp CAPSLOCK            &trans  &kp PERCENT       &kp RIGHT_BRACE    &kp PIPE              &kp LEFT_BRACE  &kp CARET
-&tog 4                   &trans          &trans          &trans           &trans           &kp LS(N4)                 &kp LS(N4)  &trans                                                              &tog 1
+&trans                   &trans          &trans          &trans           &trans           &kp LS(N4)                 &kp LS(N4)  &trans                                                              &tog 1
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
@@ -467,12 +503,12 @@
             >;
         };
 
-        layer_6 {
+        BT_FN {
             bindings = <
-&trans      &trans        &trans        &trans        &trans                             &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&kp F1      &kp F2        &kp F3        &kp F4        &kp F5  &kp F6      &kp F7         &kp F8        &kp F9        &kp F10       &kp F11       &kp F12
-&kp F13     &kp F14       &kp F15       &kp F16       &kp F17 &kp F18     &kp F19        &kp F20       &kp F21       &kp F22       &kp F23       &kp F24
-&bootloader &kp K_SLEEP   &kp C_SLEEP   &kp K_MENU        &trans  &trans      &bt BT_CLR_ALL &bt BT_CLR                                                 &bt BT_CLR_ALL
+&trans             &trans        &trans        &trans        &trans                             &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&kp F1             &kp F2        &kp F3        &kp F4        &kp F5  &kp F6      &kp F7         &kp F8        &kp F9        &kp F10       &kp F11       &kp F12
+&kp F13            &kp F14       &kp F15       &kp F16       &kp F17 &kp F18     &kp F19        &kp F20       &kp F21       &kp F22       &kp F23       &kp F24
+&ht_bootloader 0 0 &kp K_SLEEP   &kp C_SLEEP   &kp K_MENU    &trans  &trans      &ht_bt_clr_all 0 0 &ht_bt_clr 0 0                                      &none
             >;
         };
 
